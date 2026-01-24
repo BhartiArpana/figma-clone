@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Canva</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <div class="app">
+
+    <!-- Left Sidebar -->
+    <div class="sidebar left-sidebar">
+  <h3></h3>
+  <div id="layersContainer"></div> <!-- new div to show layers -->
+</div>
+
+    <!-- Canvas Area -->
+<div class="canvas-area">
+
+  <!-- Canvas working space -->
+  <div class="canvas" id="canvasArea">
+  
+  </div>
+
+ <!-- Bottom Tool Bar -->
+<div class="canvas-tools">
+
+  <div class="tool-item" id="rectTool">
+    <div class="square-icon"></div>
+    <span>Rectangle</span>
+  </div>
+
+  <div class="tool-item" id="textTool">
+    <div class="text-icon">T</div>
+    <span>Text</span>
+  </div>
+
+</div>
+
+
+</div>
+
+
+   <div class="sidebar right-sidebar">
+
+
+    
+  <!-- Top action bar: Run + Export -->
+  <div class="right-top-bar" style="display:flex; gap:10px; background-color:white; padding:10px; border-radius:6px;">
+    <button id="runBtn" class="action-btn" style="background-color:green; color:white; padding:5px 10px; border:none; border-radius:4px; cursor:pointer;">
+      &#9658; Run
+    </button>
+    <button id="exportBtn" class="action-btn" style="background-color:#88c2f7; color:white; padding:5px 10px; border:none; border-radius:4px; cursor:pointer;">
+      Export
+    </button>
+  </div>
+
+  <!-- Position controls: X & Y -->
+  <div class="position-controls" style="margin-top:10px; background-color:white; padding:10px; border-radius:6px; display:flex; gap:10px; align-items:center;">
+    <div class="pos-input">
+      <label for="posX">X:</label>
+      <input type="number" id="posX" title="Don't use Backspace here. Change value directly or use arrow keys."/>
+    </div>
+    <div class="pos-input">
+      <label for="posY">Y:</label>
+      <input type="number" id="posY" title="Don't use Backspace here. Change value directly or use arrow keys."/>
+    </div>
+  </div>
+<!-- Rotation controls -->
+<div class="rotation-controls" 
+     style="margin-top:10px; background-color:white; padding:10px; border-radius:6px;">
+  
+  <h4 style="margin-bottom:8px; font-size:14px;">Rotation</h4>
+  
+  <input 
+    type="number" 
+    id="rotationInput" 
+    placeholder="0°"
+    title="Enter rotation in degrees"
+    style="width:100%; padding:6px; border:1px solid #ccc; border-radius:4px;"
+  />
+</div>
+
+<!-- Size controls: Width & Height -->
+<div class="size-controls" style="margin-top:10px; background-color:white; padding:10px; border-radius:6px;">
+  <h4 style="margin-bottom:8px;">Size</h4>
+
+  <div style="display:flex; gap:10px;">
+    <div>
+      <label>W:</label>
+      <input type="number" id="widthInput" placeholder="Width">
+    </div>
+
+    <div>
+      <label>H:</label>
+      <input type="number" id="heightInput" placeholder="Height">
+    </div>
+  </div>
+</div>
+
+
+  <!-- Fill controls -->
+<div class="fill-controls" style="margin-top:10px; background-color:white; padding:10px; border-radius:6px;">
+  
+  <h4 style="margin-bottom:8px;">Fill</h4>
+
+  <!-- Color picker box -->
+  <div style="display:flex; align-items:center; gap:10px;">
+    <input 
+      type="color" 
+      id="fillColorPicker" 
+      style="width:40px; height:40px; border:none; cursor:pointer;"
+    />
+
+    <!-- Hex code input -->
+    <input 
+      type="text" 
+      id="fillHexInput" 
+      placeholder="#000000"
+      style="width:100px;"
+    />
+  </div>
+  <div class="move-controls" style="margin-top:10px; background-color:white; padding:10px; border-radius:6px; display:flex; gap:10px;">
+  <button id="moveUpBtn" class="action-btn" style="flex:1; padding:8px; cursor:pointer; background:#f0f0f0; border:1px solid #ccc; border-radius:4px;">↑ Up</button>
+  <button id="moveDownBtn" class="action-btn" style="flex:1; padding:8px; cursor:pointer; background:#f0f0f0; border:1px solid #ccc; border-radius:4px;">↓ Down</button>
+</div>
+
+</div>
+
+
+</div>
+
+
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

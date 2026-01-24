@@ -1,0 +1,256 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  height: 100vh;
+  font-family: Arial, sans-serif;
+}
+
+.app {
+  display: flex;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+}
+
+/* Common sidebar styles */
+.sidebar {
+  width: 20vw;
+  background-color: white;
+  padding: 10px;
+  border-right: 1px solid white;
+}
+
+/* Right sidebar border fix */
+.right-sidebar {
+  border-right: none;
+  border-left: 1px solid white;
+}
+
+/* Canvas area */
+
+
+
+
+.canvas-area {
+  flex: 1;
+  background-color: #E9F6FF;
+  position: relative; /* important for absolute child */
+  border-left: 1px solid #ddd;
+  border-right: 1px solid #ddd;
+}
+
+/* Canvas main area */
+.canvas {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  
+  position: relative;
+  width: 100%;
+
+
+
+}
+
+/* Bottom absolute tool bar */
+/* Bottom absolute tool bar */
+.canvas-tools {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: white;
+  padding: 10px 20px;
+  border-radius: 6px;
+  display: flex;
+  gap: 25px;
+  width: fit-content;
+}
+
+/* Tool item */
+.tool-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 15px;
+  font-weight: 500;
+  user-select: none;
+}
+
+/* Square (rectangle) icon */
+.square-icon {
+  width: 16px;
+  height: 16px;
+  border: 2px solid #000;
+  border-radius: 3px; /* 🔥 corner style */
+}
+
+/* Text icon */
+.text-icon {
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Optional hover effect */
+.tool-item:hover {
+  opacity: 0.7;
+}
+/* Created element inside canvas */
+.canvas-item {
+  
+  background-color: #fff;
+  border: 1px solid #000;
+  position: absolute;
+  top: 50px;
+  left: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: move;
+  
+}
+.rectangle-item {
+  width: 200px;
+  height: 150px;
+}
+.text-item {
+  width: fit-content;      /* 🔥 only needed width */
+  height: fit-content;
+  padding: 6px 10px;       /* thoda spacing */
+  font-size: 14px;
+  white-space: nowrap;     /* ek line me rahe */
+}
+.canvas.placing {
+  cursor: crosshair;
+}
+/* Layers item */
+.layer-item {
+  padding: 4px 6px;
+  margin: 2px 0;
+  border-bottom: 1px solid #ccc;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* Nested element (child) */
+.layer-item.nested {
+  padding-left: 20px; /* indent for child elements */
+  font-style: italic;
+}
+.canvas-item.selected {
+  outline: 2px dashed #007bff;
+}
+.layer-item.selected {
+  background-color: #c3beef; /* highlight bg */
+}
+/* Left Sidebar Layers Scroll */
+#layersContainer {
+  max-height: 100%;      /* sidebar height ke andar */
+  overflow-y: auto;      /* vertical scroll jab content overflow ho */
+  padding-right: 5px;    /* thoda space scrollbar ke liye */
+}
+/* Right sidebar top bar */
+.right-top-bar {
+  display: flex;
+ justify-content: space-between;             /* buttons ke beech gap */
+  padding: 10px;
+  background-color: white; /* top bar ka bg */
+  border-radius: 6px;
+  margin-bottom: 10px;
+  margin: 0px 20px;
+}
+
+/* Buttons styling common */
+.action-btn {
+  padding: 6px 12px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* Run button green */
+#runBtn {
+  background-color: #28a745; /* green */
+  color: white;
+}
+
+/* Export button white text with top bar bg */
+#exportBtn {
+  background-color: #88c2f7;
+  color: black;
+}
+
+.action-btn:hover {
+  opacity: 0.8;
+}
+.position-controls input {
+  width: 60px;
+  padding: 3px 5px;
+  border: 1px solid #aaa;
+  border-radius: 4px;
+}
+
+.right-top-bar button:hover {
+  opacity: 0.8;
+}
+
+/* ================= Size Controls ================= */
+.size-controls {
+  margin-top: 10px;
+  background-color: white;
+  padding: 10px;
+  border-radius: 6px;
+  box-sizing: border-box;
+}
+
+.size-controls h4 {
+  font-size: 14px;
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.size-controls .size-row {
+  display: flex;
+  gap: 10px;
+}
+
+.size-controls .size-row div {
+  display: flex;
+  flex-direction: column;
+}
+
+.size-controls label {
+  font-size: 12px;
+  margin-bottom: 4px;
+  font-weight: 400;
+}
+
+.size-controls input[type="number"] {
+  padding: 6px;
+  width: 80px;
+  border: 1px solid #ccc;
+  border-radius: 4px;
+  font-size: 13px;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.size-controls input[type="number"]:focus {
+  border-color: #0a84ff;
+}
+.text-item {
+    white-space: pre-wrap;  /* ← allows line breaks with Enter */
+    word-wrap: break-word;   /* ← long words wrap inside the div */
+    max-width: 200px;        /* ← max width of text box */
+    min-height: 20px;        /* optional */
+}
